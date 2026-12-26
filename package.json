@@ -1,0 +1,20 @@
+{
+  "name": "sanad-stellar-pay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sanad Stellar Pay — x402-style checkout for the CLI + bilingual MENA data API on Stellar testnet",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "demo": "node src/cli.mjs demo",
+    "serve": "node src/cli.mjs serve",
+    "pay": "node src/cli.mjs pay",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  }
+}

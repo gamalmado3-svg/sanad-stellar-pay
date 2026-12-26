@@ -1,0 +1,82 @@
+{
+  "project": "sanad-stellar-pay",
+  "network": "stellar:testnet",
+  "executedAt": "2026-12-26T19:02:34.409Z",
+  "finishedAt": "2026-12-26T19:03:01.926Z",
+  "horizonUrl": "https://horizon-testnet.stellar.org",
+  "accounts": {
+    "agent": "GAJ2F2PW5BZ5GAIS73MOVRGD5GC3ETMHRJDR55M26V73AHJDLIWAFGCV",
+    "merchant": "GB3HNL6QURKTONFSNZHZ5VRID3QFCEGFLH24SV26QXZWV46J4CXWP4UR",
+    "note": "Ephemeral testnet keypairs generated in memory for this demo run; secrets were never written to disk."
+  },
+  "health": {
+    "ok": true,
+    "service": "sanad-stellar-pay",
+    "network": "stellar:testnet",
+    "payTo": "GB3HNL6QURKTONFSNZHZ5VRID3QFCEGFLH24SV26QXZWV46J4CXWP4UR",
+    "priceXlm": "0.1",
+    "horizonUrl": "https://horizon-testnet.stellar.org",
+    "endpoints": [
+      "/v1/arabic/normalize",
+      "/v1/mena/iban-validate"
+    ]
+  },
+  "results": [
+    {
+      "name": "Arabic normalize",
+      "url": "http://127.0.0.1:<port>/v1/arabic/normalize?text=%D8%A3%D9%8E%D9%87%D9%92%D9%84%D8%A7%D9%8B%20%D8%A8%D9%90%D9%83%D9%8F%D9%85%D9%92%20%D9%81%D9%90%D9%8A%20%D8%B3%D9%8E%D9%86%D9%8E%D8%AF%20%D9%A1%D9%A2%D9%A3%20%E2%80%94%20Hello%20from%20Stellar!",
+      "paid": true,
+      "httpStatus": 200,
+      "txHash": "73c023cc0892514cf658df3d0b1ae6a354da0ff053babdbd21cb7365dfb78b15",
+      "horizonUrl": "https://horizon-testnet.stellar.org/transactions/73c023cc0892514cf658df3d0b1ae6a354da0ff053babdbd21cb7365dfb78b15",
+      "amountXlm": "0.1000000",
+      "ledger": 6457623,
+      "memo": "sanad-c15fbe9b7e24",
+      "replayStatus": 409,
+      "replayError": "payment_already_used",
+      "data": {
+        "normalized": "اهلا بكم في سند 123 — Hello from Stellar!",
+        "searchKey": "اهلا بكم في سند 123 hello from stellar",
+        "stats": {
+          "inputChars": 50,
+          "outputChars": 41,
+          "removedMarks": 9,
+          "digitsConverted": 3
+        },
+        "sha256": "d3746aa90886fb74750fb8478eb83edbee57589972d4b27ebf6adabd86a11413"
+      }
+    },
+    {
+      "name": "MENA IBAN validate",
+      "url": "http://127.0.0.1:<port>/v1/mena/iban-validate?iban=SA03%208000%200000%206080%201016%207519",
+      "paid": true,
+      "httpStatus": 200,
+      "txHash": "792be9c91b3ebb8e467678cf77ce98ec4ded0cdf48791676208d47ed865006b9",
+      "horizonUrl": "https://horizon-testnet.stellar.org/transactions/792be9c91b3ebb8e467678cf77ce98ec4ded0cdf48791676208d47ed865006b9",
+      "amountXlm": "0.1000000",
+      "ledger": 6457624,
+      "memo": "sanad-c9f1b098170d",
+      "replayStatus": 409,
+      "replayError": "payment_already_used",
+      "data": {
+        "valid": true,
+        "iban": "SA0380000000608010167519",
+        "formatted": "SA03 8000 0000 6080 1016 7519",
+        "countryCode": "SA",
+        "country": {
+          "nameEn": "Saudi Arabia",
+          "nameAr": "السعودية",
+          "supported": true
+        },
+        "checks": {
+          "formatOk": true,
+          "lengthOk": true,
+          "expectedLength": 24,
+          "actualLength": 24,
+          "mod97": true
+        },
+        "bankCode": "80"
+      }
+    }
+  ]
+}
